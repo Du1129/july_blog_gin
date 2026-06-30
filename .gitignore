@@ -1,0 +1,13 @@
+# Build output
+/bin/
+/gin_demo
+*.test
+*.out
+
+# Local configuration
+.env
+
+# Editors and operating systems
+.idea/
+.vscode/
+.DS_Store
