@@ -1,0 +1,17 @@
+.git
+.gitignore
+.vscode
+.idea
+.DS_Store
+
+.env
+.env.*
+
+bin
+gin_demo
+__debug_bin*
+*.test
+*.out
+
+Dockerfile*
+README.md

@@ -1,6 +1,7 @@
 # Build output
 /bin/
 /gin_demo
+__debug_bin*
 *.test
 *.out
 
@@ -9,5 +10,6 @@
 
 # Editors and operating systems
 .idea/
-.vscode/
+.vscode/*
+!.vscode/launch.json
 .DS_Store
