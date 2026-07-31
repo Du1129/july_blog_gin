@@ -1,20 +1,22 @@
 package router
 
 import (
+	_ "gin_demo/docs"
 	"gin_demo/internal/handler"
 
-	"github.com/danielgtaylor/huma/v2"
-	"github.com/danielgtaylor/huma/v2/adapters/humagin"
 	"github.com/gin-gonic/gin"
+	swaggerFiles "github.com/swaggo/files"
+	ginSwagger "github.com/swaggo/gin-swagger"
 	"gorm.io/gorm"
 )
 
 func New(db *gorm.DB) *gin.Engine {
 	engine := gin.Default()
-	config := huma.DefaultConfig("Gin Demo API", "1.0.0")
-	config.DocsRenderer = huma.DocsRendererSwaggerUI
-	api := humagin.New(engine, config)
-	handler.Register(api, db)
+	handler.Register(engine, db)
+	engine.GET("/swagger/*any", ginSwagger.WrapHandler(
+		swaggerFiles.Handler,
+		ginSwagger.URL("/swagger/doc.json"),
+	))
 
 	return engine
 }

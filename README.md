@@ -1,6 +1,6 @@
 # gin_demo
 
-一个使用 Gin、Huma、GORM 和 PostgreSQL 的 HTTP 服务。请求、响应结构体及 Huma 路由注册是接口定义的唯一来源，OpenAPI 文档由代码自动生成。
+一个使用 Gin、GORM 和 PostgreSQL 的 HTTP 服务。使用 `swaggo/swag` 根据 Go 注释生成 Swagger 2.0 文档，并通过 `gin-swagger` 提供 Swagger UI。
 
 ## 环境变量
 
@@ -31,22 +31,28 @@ APP_PORT=3000 go run ./cmd/server
 - `GET /`：服务状态信息
 - `GET /health`：进程健康检查
 - `GET /ready`：PostgreSQL 连接检查
-- `GET /openapi.json`：OpenAPI 3.1 JSON
-- `GET /openapi.yaml`：OpenAPI 3.1 YAML
-- `GET /openapi-3.0.json`：OpenAPI 3.0.3 JSON
-- `GET /openapi-3.0.yaml`：OpenAPI 3.0.3 YAML
-- `GET /docs`：Swagger UI
+- `GET /swagger/doc.json`：Swagger 2.0 JSON
+- `GET /swagger/index.html`：Swagger UI
 
-## 生成静态 OpenAPI 文件
+## 生成 Swagger 2.0 文档
 
-修改 `internal/model` 下的结构体或 `internal/handler` 中的路由注册后执行：
+首次使用先安装 `swag` 命令：
 
 ```bash
-go run ./cmd/openapi -format json -version 3.1 -output openapi.json
-go run ./cmd/openapi -format yaml -version 3.1 -output openapi.yaml
+go install github.com/swaggo/swag/cmd/swag@v1.16.6
 ```
 
-生成 OpenAPI 3.0.3 时，将 `-version` 改为 `3.0`。该命令不启动服务，也不连接 PostgreSQL。
+修改 Handler 的 Swagger 注释或请求、响应结构体后，在项目根目录执行：
+
+```bash
+swag init \
+  -g main.go \
+  -d ./cmd/server,./internal/handler,./internal/model \
+  -o ./docs \
+  --parseInternal
+```
+
+生成结果位于 `docs/docs.go`、`docs/swagger.json` 和 `docs/swagger.yaml`。这些文件是 Swagger 2.0 文档，应当和代码一起提交。
 
 ## 测试
 

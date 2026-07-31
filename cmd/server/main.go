@@ -9,6 +9,11 @@ import (
 	"gin_demo/internal/router"
 )
 
+// @title		Gin Demo API
+// @version	1.0
+// @description	Gin, GORM and PostgreSQL service API.
+// @BasePath	/
+// @schemes	http https
 func main() {
 	cfg, err := config.Load()
 	if err != nil {

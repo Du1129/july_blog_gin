@@ -1,0 +1,79 @@
+basePath: /
+definitions:
+  model.ErrorResponse:
+    properties:
+      detail:
+        example: PostgreSQL is unavailable
+        type: string
+      status:
+        example: 503
+        type: integer
+      title:
+        example: Service Unavailable
+        type: string
+    type: object
+  model.MessageResponse:
+    properties:
+      message:
+        example: gin server is running
+        type: string
+    type: object
+  model.StatusResponse:
+    properties:
+      status:
+        example: ok
+        type: string
+    type: object
+info:
+  contact: {}
+  description: Gin, GORM and PostgreSQL service API.
+  title: Gin Demo API
+  version: "1.0"
+paths:
+  /:
+    get:
+      description: Returns a message indicating that the HTTP service is running.
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/model.MessageResponse'
+      summary: Get service information
+      tags:
+      - system
+  /health:
+    get:
+      description: Returns whether the HTTP process is healthy.
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/model.StatusResponse'
+      summary: Check service health
+      tags:
+      - system
+  /ready:
+    get:
+      description: Returns whether the service can communicate with PostgreSQL.
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/model.StatusResponse'
+        "503":
+          description: Service Unavailable
+          schema:
+            $ref: '#/definitions/model.ErrorResponse'
+      summary: Check PostgreSQL readiness
+      tags:
+      - system
+schemes:
+- http
+- https
+swagger: "2.0"
